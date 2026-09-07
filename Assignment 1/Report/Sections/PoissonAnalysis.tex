@@ -1,0 +1,43 @@
+\section{Poisson Distribution Analysis}
+
+This section checks whether the number of blocks mined within fixed 10-minute intervals is consistent with the Poisson model implied by Bitcoin's block-generation process.
+
+\subsection{Model and calculations}
+
+If block mining follows a Poisson process with rate $\lambda = 0.1$ blocks per minute, then the number of blocks $K$ in a 10-minute interval follows a Poisson distribution with parameter
+
+$$\mu = \lambda \Delta t = 0.1 \times 10 = 1.$$
+
+The probability mass function is therefore
+
+$$P(K = k) = \frac{\mu^k e^{-\mu}}{k!} = \frac{e^{-1}}{k!}.$$
+
+For small values of $k$,
+
+\begin{align}
+P(K = 0) &= e^{-1} \approx 0.3679, \\
+P(K = 1) &= e^{-1} \approx 0.3679, \\
+P(K = 2) &= \frac{e^{-1}}{2} \approx 0.1839.
+\end{align}
+
+Hence,
+
+$$P(K \geq 3) = 1 - (P(K=0)+P(K=1)+P(K=2)) = 1 - \left(e^{-1}+e^{-1}+\frac{e^{-1}}{2}\right) \approx 0.0803.$$
+
+So, in a 10-minute interval, the probability of at least three blocks is about 8.03\%.
+
+\subsection{Empirical observations}
+
+For Question 5.1, a greedy method was used to construct non-overlapping 10-minute windows starting from the earliest remaining block. Any window containing at least three blocks was counted, and the next interval was then started after that window ended. This produced 12 such qualifying intervals.
+
+For Question 5.2, the day was divided into 144 fixed 10-minute intervals beginning at midnight UTC. Only 4 of these intervals contained at least three blocks.
+
+\subsection{Comparison}
+
+For 144 fixed intervals, the expected number with at least three blocks is
+
+$$144 \times 0.0803 \approx 11.6.$$
+
+The observed count of 4 is noticeably below this expectation, which suggests the target day was somewhat quieter than a simple Poisson model would predict. The non-overlapping interval method, however, is not directly comparable to this fixed-interval expectation because it is built from actual observed block times and therefore reflects clustering rather than a pre-defined calendar grid. In that sense, the value of 12 indicates periods of elevated mining intensity, while the fixed-interval count is the relevant check for the Poisson assumption itself.
+
+Overall, the fixed-interval result differs noticeably from the Poisson expectation, although the observation covers only a single day and therefore provides limited evidence against the model.

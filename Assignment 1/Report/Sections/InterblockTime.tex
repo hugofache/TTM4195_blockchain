@@ -1,0 +1,34 @@
+\section{Inter-block Time Distribution Analysis}
+
+This section checks whether the observed inter-block time intervals on the target day are consistent with the theoretical exponential distribution with mean 10 minutes.
+
+\subsection{Model and key calculations}
+
+Bitcoin's design assumes a Poisson process with rate $\lambda = 0.1$ blocks per minute, so the time between consecutive blocks follows an exponential distribution:
+
+$$f(t) = \lambda e^{-\lambda t} = 0.1e^{-0.1t}, \qquad P(T > t) = e^{-\lambda t} = e^{-0.1t}.$$
+
+The relevant tail probabilities are:
+
+$$P(T > 20) = e^{-0.1\cdot 20} = e^{-2} \approx 0.1353,$$
+
+$$P(T > 30) = e^{-0.1\cdot 30} = e^{-3} \approx 0.0498.$$
+
+For 132 observed inter-block intervals, the expected counts are therefore
+
+$$132 \times 0.1353 \approx 17.9 \approx 18, \qquad 132 \times 0.0498 \approx 6.6 \approx 7.$$
+
+\subsection{Empirical observations}
+
+On January 21, 2025, a total of 133 blocks were mined, yielding 132 inter-block intervals. The observed counts were:
+
+\begin{itemize}
+    \item \textbf{Intervals exceeding 20 minutes:} 19
+    \item \textbf{Intervals exceeding 30 minutes:} 6
+\end{itemize}
+
+\subsection{Comparison}
+
+The observed value of 19 intervals longer than 20 minutes is very close to the theoretical expectation of about 18, a deviation of only about 5.6\%. For 30-minute gaps, the observed value of 6 is also consistent with the theoretical expectation of roughly 6-7 intervals. These results are therefore in line with the exponential model implied by a 10-minute average inter-block time.
+
+Overall, the empirical data are consistent with the assumption that block arrival times follow the expected exponential distribution.

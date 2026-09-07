@@ -1,0 +1,37 @@
+\section{Bitcoin Difficulty Adjustments}
+
+This section examines the Bitcoin difficulty adjustment mechanism, addressing questions 3.1 and 3.2 regarding recent difficulty changes and historical decreases.
+
+\subsection{Last Difficulty Change Before Target Block}
+
+Bitcoin's difficulty adjusts every 2,016 blocks (approximately every two weeks) to maintain an average block time of 10 minutes. The last difficulty adjustment before the target block occurred at:
+
+\begin{itemize}
+    \item \textbf{Block Height:} 878,976 (the last multiple of 2,016 before block 880,216)
+    \item \textbf{Date:} January 12, 2025 (UTC)
+    \item \textbf{Type:} Increase
+    \item \textbf{Previous Difficulty:} 109,782,075,598,905.19
+    \item \textbf{New Difficulty:} 110,451,907,374,649.52
+    \item \textbf{Change:} +0.61\% (approximately 669,831,775,744 increase)
+\end{itemize}
+
+\subsubsection*{Why the Difficulty Increased}
+
+Every 2,016 blocks, the protocol compares the actual time taken to mine that epoch against the target of 20,160 minutes (2,016 blocks $\times$ 10 minutes $\approx$ 2 weeks) and scales difficulty up if blocks came faster than expected, down if slower. The increase from 109.78 to 110.45 trillion at block 878,976 indicates the preceding epoch was mined faster than 10 minutes/block on average, i.e.\ the network's aggregate hashrate grew during that period.
+
+\subsection{Latest Block with Decreased Difficulty}
+
+To find blocks where difficulty decreased compared to the previous adjustment period, we analyze all 2,016-block adjustment boundaries. The latest (highest block height) occurrence of a difficulty decrease before the target block is:
+
+\begin{itemize}
+    \item \textbf{Block Height:} 862,848 (difficulty adjustment boundary)
+    \item \textbf{Date:} September 25, 2024 (UTC)
+    \item \textbf{Type:} Decrease
+    \item \textbf{Previous Difficulty:} 92,671,576,265,161.06
+    \item \textbf{New Difficulty:} 88,404,402,370,999.90
+    \item \textbf{Change:} -4.59\% (approximately 4,267,173,894,161 decrease)
+\end{itemize}
+
+\subsubsection*{Why the Difficulty Decreased}
+
+By the same mechanism (see Section 4.1), a decrease means the preceding epoch took longer than 20,160 minutes to mine, implying a net loss of network hashrate, for instance miners going offline for maintenance or economic reasons. The 4.59\% drop is a fairly large single-epoch adjustment, consistent with a notable reduction in mining capacity rather than routine noise. The difficulty increases that followed through January 2025 indicate that capacity was subsequently regained.

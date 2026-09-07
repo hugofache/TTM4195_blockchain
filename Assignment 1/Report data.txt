@@ -1,0 +1,78 @@
+--- 0. BLOCK ---
+Block Height: 880216
+Transaction Count: 1616
+Target Day: 2025-01-21 (UTC)
+
+using the mempool.space REST API and the UTC timezone
+
+--- 1. AMOUNT BLOCKS ---
+Issued reward bitcoins halve every 210.000 blocks
+- Blocks 000,000 - 209,999: 	210.000 blocks * 50BTC reward/block 	= 10,500,000 BTC
+- Blocks 210,000 - 419,999: 	210,000 blocks * 25BTC reward/block 	= 5,250,000 BTC
+- Blocks 420,000 - 629,999: 	210,000 blocks * 12.5BTC reward/block 	= 2,625,000 BTC
+- Blocks 630,000 - 839,999: 	210,000 blocks * 6.25BTC reward/block	= 1,312,500 BTC
+- Blocks 840,000 - 880,216:	40,217  blocks * 3.125BTC reward/block	= 125,678.125 BTC
+--> Total issued: 19,813,178.125 BTC
+--> Remaining supply: 21,000,000 BTC (theoretical max supply) - 19,813,178.125BTC = 1,186,821.875 BTC
+
+--- 2. AMOUNT TX BLOCKS ---
+Gathered all block of target date using the mempool.space REST API
+First block of day: block 880140
+Last block of day: block 880272
+Min amount: 1 tx (block 880260)
+Max amount: 4150 tx (block 880212)
+-> Why amount might vary: Miners would try to fill the whole 1MB of the block, but transaction size can vary, more/less inputs/outputs. Smallest one is an empty block.
+
+Min tx fee: 0 BTC (block 880260)
+Max tx fee: 0.16 BTC (block 880209)
+-> Why fee might vary: When lot of people try to send bitcoin at once, higher fee is needed to incentivise miners. The 0BTC fee corresponds with the empty block
+
+
+--- 3. DIFFICULTY CHANGE ---
+Last difficulty change before target block: last multiple of 2,016 before target block 
+-> block 878,976 date 2025-01-12 (UTC)
+-> Increase: 109782075598905.19 -> 110451907374649.52
+
+Why the change happened: every 2016 block the difficulty is adjusted to ensure inter-block-time of 10 mins
+
+Last difficulty decrease before target block: go through all multiples of 2,016 before target block and compare difficulty
+-> Difficulty decreased at block 862848 date 2024-09-25 (UTC)
+-> Drop: 92671576265161.06 -> 88404402370999.9
+
+Why the decreased happened: The previous 2016 blocks were found too slow, probably because a lot of computing power went offline at that moment.
+
+--- INTER BLOCK TIME ---
+Total blocks mined on target day: 133
+Instances > 20 minutes: 19
+Instances > 30 minutes: 6
+
+Theoretically:
+$$P(T > 20) = e^{-0.1 \times 20} = e^{-2} \approx 0.1353$$
+-> 13.53% of blocks should take longer than 20 minutes
+-> ~18 instances out of 133
+
+$$P(T > 30) = e^{-0.1 \times 30} = e^{-3} \approx 0.0498$$
+-> 4.98% of blocks should take longer than 30 minutes
+-> 6.6 instance out of 133
+
+--> Empirical occurrences match the theoretical distribution
+
+--- POISSON DISTRIBUTION ---
+Any non-overlapping intervals >= 3 blocks: 12
+Fixed intervals from midnight >= 3 blocks: 4
+
+Theoretically:
+$P(0) = \frac{1^0 e^{-1}}{0!} = \frac{1}{e} \approx 0.3679$
+$P(1) = \frac{1^1 e^{-1}}{1!} = \frac{1}{e} \approx 0.3679$
+$P(2) = \frac{1^2 e^{-1}}{2!} = \frac{1}{2e} \approx 0.1839$
+-> Total for 0, 1, or 2 blocks = 0.3679 + 0.3679 + 0.1839 = 0.9197
+-> $$P(k \ge 3) = 1 - 0.9197 = 0.0803$$
+-> ~8.03% of all 10-minute intervals should contain 3 or more blocks
+-> 144 intervals in a day (6 intervals/hour * 24 hours/day)
+-> $$144 \times 0.0803 \approx 11.5$$
+-> 11 or 12 fixed intervals on target day should contain 3 or more blocks.
+
+
+--> Empirical occurrences match the theoretical distribution for the non-overlapping intervals, but is does not match for the fixed intervals. Natural variance happens?
+
+

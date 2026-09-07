@@ -1,0 +1,32 @@
+\section{Bitcoin Supply Analysis}
+
+This section addresses questions 1.1 and 1.2, analyzing the total Bitcoin supply issued up to and after the target block.
+
+\subsection{Total Bitcoin Supply Issued}
+
+Bitcoin employs a predetermined monetary policy where block rewards (newly minted bitcoins) are distributed to miners according to a fixed schedule. These rewards halve approximately every 210,000 blocks, a mechanism designed to control inflation and cap the total supply at 21 million bitcoins.
+
+\subsubsection*{Calculation Method}
+
+To determine the total bitcoins issued up to and including block 880,216, we apply the halving schedule as follows:
+
+\begin{align}
+\text{Blocks 0--209,999:} \quad &210{,}000 \text{ blocks} \times 50 \text{ BTC/block} = 10{,}500{,}000 \text{ BTC} \\
+\text{Blocks 210,000--419,999:} \quad &210{,}000 \text{ blocks} \times 25 \text{ BTC/block} = 5{,}250{,}000 \text{ BTC} \\
+\text{Blocks 420,000--629,999:} \quad &210{,}000 \text{ blocks} \times 12.5 \text{ BTC/block} = 2{,}625{,}000 \text{ BTC} \\
+\text{Blocks 630,000--839,999:} \quad &210{,}000 \text{ blocks} \times 6.25 \text{ BTC/block} = 1{,}312{,}500 \text{ BTC} \\
+\text{Blocks 840,000--880,216:} \quad &40{,}217 \text{ blocks} \times 3.125 \text{ BTC/block} = 125{,}678.125 \text{ BTC}
+\end{align}
+
+\subsubsection*{Result}
+
+The total bitcoin supply issued up to and including block 880,216 is:
+$$\text{Total Issued} = 10{,}500{,}000 + 5{,}250{,}000 + 2{,}625{,}000 + 1{,}312{,}500 + 125{,}678.125 = \boxed{19{,}813{,}178.125 \text{ BTC}}$$
+
+\subsection{Remaining Bitcoin Supply}
+
+Bitcoin has a theoretical maximum supply cap of 21 million bitcoins. The remaining supply that will be issued in future blocks is calculated as:
+
+$$\text{Remaining Supply} = 21{,}000{,}000 - 19{,}813{,}178.125 = \boxed{1{,}186{,}821.875 \text{ BTC}}$$
+
+This remaining supply will continue to be issued through future block rewards, following the same halving schedule.

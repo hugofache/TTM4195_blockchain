@@ -1,0 +1,29 @@
+\section{Transaction Fees and Transaction per Block}
+
+This section analyzes the variation in transaction fees and the number of transactions per block on the target day (January 21, 2025). It addresses questions 2.1 and 2.2 regarding maximum/minimum fees and block sizes.
+
+\subsection{Transaction Fee Analysis}
+
+On the target day, blocks mined ranged from block 880,140 to block 880,272. The transaction fee statistics are as follows:
+
+\begin{itemize}
+    \item \textbf{Maximum transaction fee:} 0.01403737 BTC (transaction ID 1,146,083,253, block 880,213)
+    \item \textbf{Minimum transaction fee:} 0 BTC (124 transactions)
+\end{itemize}
+
+\subsubsection*{Why Transaction Fees Vary}
+
+Fees are set by an open market: users attach a fee to get their transaction prioritized by miners, and the required fee rises with mempool congestion and falls with a transaction's byte size relative to its urgency. The minimum transaction fee on the target day was 0 BTC. In total, 124 transactions paid no transaction fee. The next-lowest observed fee was 0.0000011 BTC. A zero-fee transaction is possible because Bitcoin does not require every transaction to include a positive fee. Miners can choose whether to include such transactions in a block.
+
+\subsection{Transactions per Block}
+
+The number of transactions per block on the target day varied considerably:
+
+\begin{itemize}
+    \item \textbf{Maximum transactions per block:} 4,150 transactions (observed in block 880,212)
+    \item \textbf{Minimum transactions per block:} 1 transaction (observed in block 880,260)
+\end{itemize}
+
+\subsubsection*{Why Block Sizes Vary}
+
+Blocks are capped by a size limit so the transaction count depends on how many transactions of what size were waiting in the mempool at mining time and how full a miner chose to pack the block. The minimum of 1 (block 880,260) is an empty block with respect to ordinary transactions, it contains only the coinbase transaction.

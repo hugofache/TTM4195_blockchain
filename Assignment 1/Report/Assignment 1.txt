@@ -1,0 +1,71 @@
+TTM4195
+Autumn Semester, 2026 Bitcoin blockchain exploration
+TTM4195 – Bitcoin blockchain exploration
+1 Background
+This assignment consists of practical exploration of the Bitcoin blockchain. It should
+help you to consolidate your understanding of the main parameters of Bitcoin and how
+they can vary over time. We will be discussing all of the parameters mentioned in the
+task during the lectures, mostly in weeks 2 and 3 of the course.
+It is expected that you will make use of one or more Bitcoin explorers to perform
+the experiments. Specific interfaces that may be useful include:
+• the configurable explorer at blockchair.com.
+• the charts (blockchain.com/charts) and statistics (blockchain.com/stats);
+• You can find API interface to the BTC.com explores; if you find a good one,
+please share with other classmates.
+• You may use:
+– Blockchain.com Data API
+– Blockstream Esplora API
+– mempool.space REST API
+These free public APIs provide the Bitcoin data needed for the assignment. You
+may use a spreadsheet or script to process the retrieved data. State the data source
+and timezone used in your report.
+The services are subject to rate limits. Save responses locally, avoid downloading
+the same data repeatedly, and use moderate request rates.
+You should not need any special software for this practical task but use of a spreadsheet
+tool such as Excel may be helpful; you are free to use any other software or to write
+your own scripts.
+1
+TTM4195
+Autumn Semester, 2026 Bitcoin blockchain exploration
+2 Report and Assessment
+This is an individual assignment. It is acceptable to discuss the general approach with
+your fellow students and the unit staff, but your answers should be your own.
+There are 5 marks available in total for this assignment. A correct value with no
+or incomplete explanation is worth half the corresponding mark. The answers must be
+collected in a report, that must be well-written, contain thorough explanations and be
+submitted in pdf format through Blackboard by the end of 13 September 2026.
+3 Setup
+Find a block from 2025 with block height which ends with the same 3 digits as your
+student number ends with, and has at least 10 transactions. This defines your target
+block and target day.
+0. Indicate your target block and your target day.
+4 Questions
+1. For each of the following questions, explain how you computed the values.
+• (0.5 points) How many Bitcoins have been issued up to and including your
+target block?
+• (0.5 points) How many Bitcoins are left to be issued after your target block?
+2. For each of the following questions, briefly describe why the values might vary.
+• (0.5 points) What were the maximum transaction fee and the minimum
+transaction fee paid on your target day?
+• (0.5 points) What was the largest and smallest number of transactions in a
+block mined on your target day?
+3. For each of the following questions, try to explain why the change might have
+happened.
+• (0.5 points) When was the last change in difficulty before your target day?
+• (0.5 points) What was the latest (largest height) block before your target
+block where difficulty decreased compared to the previous one?
+2
+TTM4195
+Autumn Semester, 2026 Bitcoin blockchain exploration
+4. Find the time for each block on your target day. Call the time between two successive blocks the inter-block time. For each of the following questions, discuss
+whether your findings match the assumption that inter-block time is governed by
+an exponential distribution with average rate 10 minutes.
+• (0.5 points) How many instances of an inter-block time greater than 20 minutes occurred on your target day?
+• (0.5 points) How many instances of an inter-block time greater than 30 minutes occurred on your target day?
+5. For each of the following questions, discuss whether your findings match the
+assumption that the number of blocks in an interval is governed by a Poisson
+distribution.
+• (0.5 points) How many different (non-overlapping) 10-minute intervals with
+at least 3 blocks in that interval occurred on your target day?
+• (0.5 points) Split your target day into 10-minute intervals starting from midnight. How many of these intervals contain 3 or more blocks?
+3
