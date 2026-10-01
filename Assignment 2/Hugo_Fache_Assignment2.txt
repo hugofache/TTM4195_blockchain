@@ -69,11 +69,53 @@ Signed:
 
 
 --- Task 3 ---
+
 -- Submission 6 --
+Addresses:
+	- Hugo's Add-0 bitcoin address: tb1qqpvh2djgdx584gksnsd84gxj4fmpqh7rs246nf
+		-> Public key:  0304fbfd30b21b4a1f289b3eda354dc7a32aab3594bf84a1c6c50c22a1949f653f
+	- Eva's Add-0 bitcoin address:  tb1qq6j3chtd8rf4dnewqkt7q8u3ly2rstpe9vq6m0
+		-> Public key:  0289123a52f9d3dbf49772ef3b0c8d47e37792e3b81a0e2e56f8b5fd202e7d6ddf
+	- Third Add-0 bitcoin address:  
+		-> Public key: 02fadf9ec38246259df2e53cd23e4bea717e32d4ea7526578e36412212a4435f75
+Create multisig address, linked to add0 addresses and associated private keys
+Command: 
+bc createmultisig 2 '["hugo_pubkey", "eva_pubkey", "third_pubkey"]' "bech32"
 
+-> MultiAdd-0 address: tb1q5hz7veec3s9djxz66vqscjhau7wvdtuq0gvj887s9lerhmgl4k8sdnc5dp
+& redeemScript: 52210304fbfd30b21b4a1f289b3eda354dc7a32aab3594bf84a1c6c50c22a1949f653f210289123a52f9d3dbf49772ef3b0c8d47e37792e3b81a0e2e56f8b5fd202e7d6ddf2102fadf9ec38246259df2e53cd23e4bea717e32d4ea7526578e36412212a4435f7553ae
 
+Both hugo_wallet & eva_wallet need to track multisig address
+Run once with each wallet loaded
+Command:
+bc addmultisigaddress 2 '["hugo_pubkey", "eva_pubkey", "third_pubkey"]' "" "p2wsh"
 
+-- Submission 7 --
+Command:
+bc sendtoaddress "your_new_multiadd-0_address" 0.0002
 
+-> TX id: 903e38ed8f4eab5bd473ee9013e53743886c853b89b22bcf9d2484efd3b13e4c
+
+-- Submission 8 --
+Wait for previous tx confirmed in explorer
+
+Find UTXO at multisig address: bc listunspent
+
+Make raw tx
+Command: bc createrawtransaction '[{"txid":"multi_utxo_txid","vout":multi_utxo_vout}]' '{"tb1qqpvh2djgdx584gksnsd84gxj4fmpqh7rs246nf":amount_minus_fee}'
+
+-> unsigned hex: 02000000014c3eb1d3ef84249dcf2bb2893b856c884337e51390ee73d45bab4e8fed383e900100000000ffffffff011027000000000000160014005975364869a87aa2d09c1a7aa0d2aa76105fc300000000
+
+Hugo Wallet loaded
+Hugo Signs: bc signrawtransactionwithwallet "unsigned_hex"
+-> partially signed hex: 020000000001014c3eb1d3ef84249dcf2bb2893b856c884337e51390ee73d45bab4e8fed383e900100000000ffffffff011027000000000000160014005975364869a87aa2d09c1a7aa0d2aa76105fc3040047304402205d2c287851be6e6389aa18b6183f9fb3ec75f36e4d7128c4d0b6cb7ae1e5778b022003634a7227605597ea1dcb0195840c77c46ab7a6fe6fe401a67103e23e4093d301006952210304fbfd30b21b4a1f289b3eda354dc7a32aab3594bf84a1c6c50c22a1949f653f210289123a52f9d3dbf49772ef3b0c8d47e37792e3b81a0e2e56f8b5fd202e7d6ddf2102fadf9ec38246259df2e53cd23e4bea717e32d4ea7526578e36412212a4435f7553ae00000000
+
+Eva Wallet loaded
+Eva Signs: bc signrawtransactionwithwallet "partially_signed_hex"
+-> fully signed hex: 020000000001014c3eb1d3ef84249dcf2bb2893b856c884337e51390ee73d45bab4e8fed383e900100000000ffffffff011027000000000000160014005975364869a87aa2d09c1a7aa0d2aa76105fc3040047304402205d2c287851be6e6389aa18b6183f9fb3ec75f36e4d7128c4d0b6cb7ae1e5778b022003634a7227605597ea1dcb0195840c77c46ab7a6fe6fe401a67103e23e4093d30147304402207f4f4bebb9b992558095531e72dadf3d0e701ed49c30c5643cb1c6b30194f1a402200f0a9abf05af61f0d6ebb5c5b4e4d072586ee0ff9c31ecd4a75d4823a3f015ca016952210304fbfd30b21b4a1f289b3eda354dc7a32aab3594bf84a1c6c50c22a1949f653f210289123a52f9d3dbf49772ef3b0c8d47e37792e3b81a0e2e56f8b5fd202e7d6ddf2102fadf9ec38246259df2e53cd23e4bea717e32d4ea7526578e36412212a4435f7553ae00000000
+
+Broadcast tx: bc sendrawtransaction "fully_signed_hex"
+-> TX id: 57d0294c72fef916a4f44a524a2f346256f11b4f0c61214e55454ce497574067
 
 
 
