@@ -88,7 +88,7 @@ bc createmultisig 2 '["hugo_pubkey", "eva_pubkey", "third_pubkey"]' "bech32"
 Both hugo_wallet & eva_wallet need to track multisig address
 Run once with each wallet loaded
 Command:
-bc addmultisigaddress 2 '["hugo_pubkey", "eva_pubkey", "third_pubkey"]' "" "p2wsh"
+bc addmultisigaddress 2 '["hugo_pubkey", "eva_pubkey", "third_pubkey"]' "" "bech32"
 
 -- Submission 7 --
 Command:
@@ -116,6 +116,38 @@ Eva Signs: bc signrawtransactionwithwallet "partially_signed_hex"
 
 Broadcast tx: bc sendrawtransaction "fully_signed_hex"
 -> TX id: 57d0294c72fef916a4f44a524a2f346256f11b4f0c61214e55454ce497574067
+
+-- FINAL SUBMISSION --
+
+-- SUBMISSION 1 --
+Block ID: 00000000000006fe8270cdd676567ece5808c306b4c644c544ff57cf6a4d36dd
+TX ID: f32151c03938fd875b88d59c37c331e8c84f55cceaab4559a0b8a1d064eb4742
+
+-- SUBMISSION 2 --
+Public Key Add-0: 0304fbfd30b21b4a1f289b3eda354dc7a32aab3594bf84a1c6c50c22a1949f653f
+
+
+-- SUBMISSION 3 --
+Raw unsigned TX: 02000000018dab5f45a5a0bdd7cbe005c9f5f07d66af5b4861e1a030659c166eb0a23751500100000000ffffffff02204e00000000000016001406a51c5d6d38d356cf2e0597e01f91f914382c39c6df010000000000160014005975364869a87aa2d09c1a7aa0d2aa76105fc300000000
+
+
+-- SUBMISSION 4 --
+TX ID: 1eab24bdcc1364f206a1249426a7435887c687659c3ce5d910d102652e80ee14
+
+-- SUBMISSION 5 --
+TX ID: 0860ce12f39290a88692e01c1cc13d4db1dd586e50876eba8e1eb39291f32636
+
+-- SUBMISSION 6 --
+MultiAdd-0 address: tb1q5hz7veec3s9djxz66vqscjhau7wvdtuq0gvj887s9lerhmgl4k8sdnc5dp
+RedeemScript: 52210304fbfd30b21b4a1f289b3eda354dc7a32aab3594bf84a1c6c50c22a1949f653f210289123a52f9d3dbf49772ef3b0c8d47e37792e3b81a0e2e56f8b5fd202e7d6ddf2102fadf9ec38246259df2e53cd23e4bea717e32d4ea7526578e36412212a4435f7553ae
+
+
+
+-- SUBMISSION 7 --
+TX ID: 903e38ed8f4eab5bd473ee9013e53743886c853b89b22bcf9d2484efd3b13e4c
+
+-- SUBMISSION 8 --
+TX ID: 57d0294c72fef916a4f44a524a2f346256f11b4f0c61214e55454ce497574067
 
 
 
