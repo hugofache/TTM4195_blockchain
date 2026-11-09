@@ -1,0 +1,14 @@
+# Remix auto-downloaded dependencies (like node_modules)
+.deps/
+
+# Remix compilation artifacts (regenerated on every compile)
+artifacts/
+
+# Local / private files (proposal, assignment, notes)
+local/
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*~
