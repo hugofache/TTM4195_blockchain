@@ -1,0 +1,30 @@
+- Discussed privacy threats and threat actors -> now privacy preserving mechanisms to mitigate
+- First mechanisms: Signatures
+	- discount, need signed voucher outside authority
+	- vb: student -> university, family -> government
+	- off chain
+- Second: commitment hash
+	- when booking, only commit hash of booking
+	- hide rental period on chain, revealed owner off chain
+	
+- Last: view function for browsing
+	- check out cabins with free function
+	- no browsing footprint on chain
+
+------------
+
+- Privacy comes with tradeoffs on blockchain
+	- Benefits: hiding identity and rental period
+	- Lose functionality: 
+		- renting automatically on chain
+		- check and confirmation manual off chain
+		- on chain scheduling reveals dates, more expensive
+	- Transparency: view functions
+	- Efficient: minimal overhead, small gas, off chain
+
+------------
+
+- Covered privacy mechanisms and design tradeoffs
+- Eva walk through deployment and execution flow on Sepolia testnet
+
+
