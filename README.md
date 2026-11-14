@@ -1,6 +1,6 @@
 # TTM4195 Blockchain Assignments
 
-This repository contains my coursework for **TTM4195 – Blockchain** at NTNU. It documents practical work with the Bitcoin blockchain, including blockchain data analysis, transaction construction, digital signatures, UTXOs, and multisignature wallets.
+This repository contains my coursework for **TTM4195 – Blockchain** at NTNU. It documents practical work with the Bitcoin blockchain, transaction construction, digital signatures, UTXOs, multisignature wallets, and Ethereum smart contracts.
 
 ## Assignments
 
@@ -31,6 +31,12 @@ The second assignment uses Bitcoin testnet to work through the lifecycle of tran
 
 The assignment notes and final report are in `Assignment 2/`. The recorded transaction IDs, block ID, public keys, multisignature address, and redeem script provide references for the completed testnet exercises.
 
+### Assignment 3 – Privacy-preserving Ethereum smart contract
+
+The third assignment develops **Crypto-Koiene**, a Solidity smart contract for renting cabins on the Ethereum **Sepolia testnet**, inspired by DNT and NTNUI cabins. The project explores privacy-preserving blockchain design using signed vouchers, commitment hashes, and view functions, while discussing the trade-offs between privacy, transparency, automation, and gas efficiency.
+
+The Solidity implementation is in `Assignment 3/crypto-koiene/`, and the folder also contains the project proposal, presentation, report, assignment briefs, and presentation notes.
+
 ## Repository structure
 
 ```text
@@ -45,6 +51,12 @@ Assignment 2/
 ├── Report/                          # LaTeX source and generated report
 ├── Quickstart revised guide.pdf    # Supporting guide
 └── Assignment 2_2026.pdf           # Assignment brief
+
+Assignment 3/
+├── crypto-koiene/                   # Solidity smart contract project
+├── CryptoKoiene_Report.pdf          # Project report
+├── CryptoKoiene_Presentation.pdf   # Project presentation
+└── presentation notes.txt          # Presentation notes
 ```
 
 ## Reproducing Assignment 1
@@ -71,6 +83,6 @@ The scripts expect access to the public mempool.space API. They use the target b
 ## Notes
 
 - This is an academic coursework repository, not a production blockchain application.
-- Assignment 1 uses Bitcoin **mainnet** data; Assignment 2 uses Bitcoin **testnet**.
+- Assignment 1 uses Bitcoin **mainnet** data; Assignment 2 uses Bitcoin **testnet**; Assignment 3 uses Ethereum **Sepolia testnet**.
 - Generated PDFs and LaTeX build artifacts are retained to document the submitted work.
 - Public blockchain APIs are rate-limited, so cached responses should be reused where possible.
